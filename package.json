@@ -1,0 +1,12 @@
+{
+  "name": "expressivetail-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "templates/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "sync:next": "node scripts/sync-next.mjs"
+  }
+}

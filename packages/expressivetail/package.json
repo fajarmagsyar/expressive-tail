@@ -1,0 +1,58 @@
+{
+  "name": "expressivetail",
+  "version": "0.2.0",
+  "description": "Expressive Tail: Material 3 Expressive-inspired design system for Tailwind CSS v4. Tokens, components, shape morphing and spring motion.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "expressive.css",
+    "engine.js",
+    "engine.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "style": "./expressive.css",
+  "main": "./engine.js",
+  "module": "./engine.js",
+  "types": "./engine.d.ts",
+  "exports": {
+    ".": {
+      "style": "./expressive.css",
+      "types": "./engine.d.ts",
+      "default": "./engine.js"
+    },
+    "./engine": {
+      "types": "./engine.d.ts",
+      "default": "./engine.js"
+    },
+    "./expressive.css": "./expressive.css",
+    "./css": "./expressive.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "tailwindcss",
+    "tailwind",
+    "material",
+    "material-you",
+    "material-3",
+    "expressive",
+    "design-system",
+    "ui-kit",
+    "shape-morphing",
+    "spring-animation"
+  ],
+  "scripts": {
+    "prepack": "cp ../../LICENSE ."
+  }
+}

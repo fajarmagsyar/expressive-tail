@@ -1,0 +1,30 @@
+{
+  "name": "create-expressivetail",
+  "version": "0.2.0",
+  "description": "Scaffold an Expressive Tail admin app (vanilla, React or Next.js) with Tailwind CSS v4.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-expressivetail": "bin/index.js"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "expressivetail",
+    "tailwindcss",
+    "template",
+    "admin-dashboard",
+    "material-you",
+    "create"
+  ],
+  "scripts": {
+    "prepack": "node ./bin/bundle-templates.js"
+  }
+}

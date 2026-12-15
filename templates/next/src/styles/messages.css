@@ -1,0 +1,45 @@
+/* Messages page layout: 1 pane (mobile) → 2 panes (md) → 3 panes (xl) */
+.msg-app {
+  display: grid; gap: 12px;
+  height: calc(100dvh - 88px - 96px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.msg-app > * { min-width: 0; }
+.msg-app[data-view="list"] .msg-thread, .msg-app[data-view="thread"] .msg-list { display: none; }
+.msg-info { display: none; }
+.msg-app[data-info] .msg-info { display: block; position: fixed; inset: 8px; z-index: 60; box-shadow: 0 10px 40px rgb(0 0 0 / .25); }
+
+@media (min-width: 768px) {
+  .msg-app { height: calc(100dvh - 96px); grid-template-columns: 280px minmax(0, 1fr); }
+  .msg-app[data-view] .msg-thread, .msg-app[data-view] .msg-list { display: flex; }
+  .msg-app[data-info] .msg-info { inset: 12px 12px 12px auto; width: min(360px, calc(100vw - 24px)); }
+}
+@media (min-width: 1024px) { .msg-app { grid-template-columns: 320px minmax(0, 1fr); } }
+@media (min-width: 1280px) {
+  .msg-app { grid-template-columns: 340px minmax(0, 1fr) 300px; }
+  .msg-info, .msg-app[data-info] .msg-info { display: block; position: static; inset: auto; width: auto; box-shadow: none; }
+}
+
+.conv { border-radius: var(--r-xs); background: transparent; }
+.conv-ul > li:first-child .conv { border-top-left-radius: var(--r-md); border-top-right-radius: var(--r-md); }
+.conv-ul > li:last-child .conv { border-bottom-left-radius: var(--r-md); border-bottom-right-radius: var(--r-md); }
+.conv[aria-current="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-radius: var(--r-md); }
+.conv[aria-current="true"] .text-on-surface-variant { color: inherit; opacity: .8; }
+
+.day-sep { display: flex; justify-content: center; margin: 14px 0 10px; }
+.day-sep span { font-size: 12px; font-weight: 650; padding: 4px 12px; border-radius: 999px; background: var(--md-surface-container-high); color: var(--md-on-surface-variant); }
+
+.reacts { display: inline-flex; gap: 2px; margin-top: -8px; padding: 2px 6px; border-radius: 999px; background: var(--md-surface-container-highest); box-shadow: 0 0 0 2px var(--md-surface-container-low); font-size: 13px; position: relative; z-index: 1; }
+
+.send[data-mode="send"] { --rr: calc(16px * var(--k)); }
+
+/* core .pill (status pill) also matches .tabs.pill — neutralise its dot/height here */
+.msg-app .tabs.pill { height: auto; font-size: inherit; font-weight: inherit; }
+.msg-app .tabs.pill::before { display: none; }
+.msg-img + .reacts { margin-top: 4px; }
+
+/* the chat has its own compose button; keep the global mobile FAB off the send button */
+body.page-chat #mobileFab { display: none; }
+
+/* bubbles size against the row, not their shrink-wrapped column */
+.msg-row > div { max-width: min(78%, 560px); min-width: 0; }

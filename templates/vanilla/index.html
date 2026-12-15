@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Bloom Admin · expressivetail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
+  <script>
+    // theme before first paint (no flash)
+    try { const t = localStorage.getItem('et-theme'); if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark'); if (localStorage.getItem('et-reduce-motion') === '1') document.documentElement.classList.add('reduce-motion'); } catch {}
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="min-h-screen">
+  <a href="#main" class="skip-link" id="skipLink">Skip to content</a>
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false"><defs id="clips"></defs></svg>
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="flex min-h-screen">
+    <!-- ══════════════ NAVIGATION RAIL (md+) ══════════════ -->
+    <aside id="rail" class="rail hidden md:flex flex-col flex-none sticky top-0 h-screen py-4" data-expanded="false">
+      <div class="flex flex-col items-start gap-4 px-5 mb-4 flex-none">
+        <button id="railToggle" class="ibtn md v-standard sl spring" aria-label="Expand navigation" aria-controls="rail" aria-expanded="false"><span class="ms" aria-hidden="true">menu</span></button>
+        <button id="railFab" class="fab tertiary sl spring" aria-label="Create">
+          <span class="ms" aria-hidden="true">edit</span><span class="fab-lab" aria-hidden="true">Create</span>
+        </button>
+      </div>
+      <nav aria-label="Main" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col pb-2" style="scrollbar-width: thin">
+        <div class="flex flex-col gap-0.5">
+          <a href="#/" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">space_dashboard</span></span><span class="lab">Dashboard</span></a>
+          <a href="#/analytics" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">monitoring</span></span><span class="lab">Analytics</span></a>
+          <a href="#/orders" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">receipt_long</span><span class="badge" aria-hidden="true">12</span></span><span class="lab">Orders</span><span class="count" aria-label="12 new">12</span></a>
+          <a href="#/products" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">inventory_2</span></span><span class="lab">Products</span></a>
+          <a href="#/customers" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">group</span></span><span class="lab">Customers</span></a>
+          <a href="#/messages" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">forum</span><span class="badge dot" aria-hidden="true"></span></span><span class="lab">Messages</span><span class="count" aria-label="3 unread">3</span></a>
+          <a href="#/calendar" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">calendar_month</span></span><span class="lab">Calendar</span></a>
+          <a href="#/tasks" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">view_kanban</span></span><span class="lab">Tasks</span></a>
+        </div>
+        <div class="mt-auto pt-4 flex flex-col gap-0.5">
+          <a href="#/components" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">widgets</span></span><span class="lab">Components</span></a>
+          <a href="#/settings" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">settings</span></span><span class="lab">Settings</span></a>
+          <a href="#/help" data-nav class="rail-i"><span class="ind"><span class="ms" aria-hidden="true">help</span></span><span class="lab">Help</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- ══════════════ TOP APP BAR ══════════════ -->
+      <header id="topbar" class="sticky top-0 z-40 bg-surface/80 backdrop-blur-xl">
+        <div class="flex items-center gap-2 sm:gap-3 px-3 md:px-6 py-3">
+          <button id="drawerBtn" class="ibtn md v-standard sl spring md:hidden" aria-label="Open navigation" aria-controls="drawer" aria-expanded="false"><span class="ms" aria-hidden="true">menu</span></button>
+          <form id="searchForm" role="search" class="search flex-1 min-w-0 max-w-[640px]">
+            <span class="ms text-on-surface-variant" aria-hidden="true">search</span>
+            <input id="search" type="search" placeholder="Search orders, customers…" aria-label="Search orders and customers" />
+            <kbd class="kbd hidden sm:inline-flex" aria-hidden="true">⌘K</kbd>
+          </form>
+          <div class="ml-auto flex items-center flex-none">
+            <button id="notifBtn" class="ibtn md v-standard sl spring" aria-label="Notifications, 4 unread" data-tip="Notifications"><span class="ms" aria-hidden="true">notifications</span><span class="badge" aria-hidden="true">4</span></button>
+            <button id="themeBtn" class="ibtn md v-standard sl spring" aria-label="Switch to dark theme" data-tip="Theme"><span class="ms" aria-hidden="true">dark_mode</span></button>
+            <button id="avatarBtn" class="w-14 h-14 grid place-items-center rounded-full sl" aria-label="Account: Rae Andersen">
+              <svg viewBox="0 0 48 48" class="w-11 h-11 hover-twist" aria-hidden="true"><path data-shape="sunny" fill="var(--md-tertiary-container)"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="var(--md-on-tertiary-container)">RA</text></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1" class="px-3 md:px-6 pb-32 md:pb-12 pt-2 w-full max-w-[1680px] outline-none"></main>
+    </div>
+  </div>
+
+  <!-- menus (moved to <body> and positioned on open) -->
+  <div id="notifMenu" class="menu w-[min(360px,calc(100vw-16px))]!" aria-label="Notifications">
+    <div class="px-3 pt-2 pb-3 flex items-center justify-between" role="presentation"><span class="headline text-lg">Notifications</span><button class="btn btn-xs v-text sl spring" data-keep-open data-snack="All caught up">Mark all read</button></div>
+    <a href="#/orders" role="menuitem" class="sl"><span class="ms filled text-primary!" aria-hidden="true">shopping_bag</span><span class="flex-1"><b>New order #10482</b><br/><span class="text-on-surface-variant text-xs">Mira Okafor · 2 min ago</span></span></a>
+    <a href="#/products" role="menuitem" class="sl"><span class="ms filled text-tertiary!" aria-hidden="true">inventory</span><span class="flex-1"><b>Low stock</b><br/><span class="text-on-surface-variant text-xs">Aurora Desk Lamp · 18% left</span></span></a>
+    <a href="#/messages" role="menuitem" class="sl"><span class="ms filled text-secondary!" aria-hidden="true">forum</span><span class="flex-1"><b>3 new messages</b><br/><span class="text-on-surface-variant text-xs">Jonas, Sana and 1 other</span></span></a>
+    <a href="#/orders?status=refunded" role="menuitem" class="sl"><span class="ms filled text-error!" aria-hidden="true">undo</span><span class="flex-1"><b>Refund requested</b><br/><span class="text-on-surface-variant text-xs">Order #10479</span></span></a>
+  </div>
+  <div id="avatarMenu" class="menu" aria-label="Account">
+    <div class="px-3 py-2" role="presentation"><div class="font-semibold">Rae Andersen</div><div class="text-xs text-on-surface-variant">Owner · Bloom Store</div></div>
+    <hr role="separator" />
+    <a href="#/settings" role="menuitem" class="sl"><span class="ms" aria-hidden="true">person</span>Profile</a>
+    <a href="#/settings?tab=billing" role="menuitem" class="sl"><span class="ms" aria-hidden="true">credit_card</span>Billing</a>
+    <a href="#/help" role="menuitem" class="sl"><span class="ms" aria-hidden="true">help</span>Help center</a>
+    <hr role="separator" />
+    <a href="#/signin" role="menuitem" class="sl"><span class="ms" aria-hidden="true">logout</span>Sign out</a>
+  </div>
+  <div id="createMenu" class="fabmenu items-start!" aria-label="Create">
+    <button class="fab-item sl origin-left!" role="menuitem" style="--i:0" data-action="new-report"><span class="ms" aria-hidden="true">monitoring</span>New report</button>
+    <a class="fab-item sl origin-left!" role="menuitem" style="--i:1" href="#/orders?new=1"><span class="ms" aria-hidden="true">add_shopping_cart</span>New order</a>
+    <a class="fab-item sl origin-left!" role="menuitem" style="--i:2" href="#/products?new=1"><span class="ms" aria-hidden="true">inventory_2</span>Add product</a>
+    <a class="fab-item sl origin-left!" role="menuitem" style="--i:3" href="#/calendar?new=1"><span class="ms" aria-hidden="true">event</span>New event</a>
+  </div>
+
+  <!-- ══════════════ MOBILE: drawer, bottom nav, FAB ══════════════ -->
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Navigation">
+    <div class="flex items-center gap-3 px-3 py-3 mb-2">
+      <svg viewBox="0 0 48 48" class="w-10 h-10" aria-hidden="true"><path data-shape="cookie9" fill="var(--md-primary)"/></svg>
+      <span class="headline text-xl flex-1">Bloom Admin</span>
+      <button class="ibtn v-standard sl spring" data-close aria-label="Close navigation"><span class="ms" aria-hidden="true">close</span></button>
+    </div>
+    <nav aria-label="Main (mobile)" class="flex flex-col gap-0.5" id="drawerNav"></nav>
+  </div>
+  <nav id="bottomNav" class="md:hidden fixed inset-x-0 bottom-0 z-40 h-20 bg-surface-container flex" aria-label="Quick">
+    <a href="#/" data-nav class="nav-i"><span class="ind"><span class="ms" aria-hidden="true">space_dashboard</span></span><span class="lab">Home</span></a>
+    <a href="#/orders" data-nav class="nav-i"><span class="ind"><span class="ms" aria-hidden="true">receipt_long</span><span class="badge" aria-hidden="true">12</span></span><span class="lab">Orders</span></a>
+    <a href="#/messages" data-nav class="nav-i"><span class="ind"><span class="ms" aria-hidden="true">forum</span><span class="badge dot" aria-hidden="true"></span></span><span class="lab">Messages</span></a>
+    <a href="#/calendar" data-nav class="nav-i"><span class="ind"><span class="ms" aria-hidden="true">calendar_month</span></span><span class="lab">Calendar</span></a>
+  </nav>
+  <button id="mobileFab" class="fab tertiary sl spring md:hidden fixed right-4 bottom-24 z-50" aria-label="Create"><span class="ms" aria-hidden="true">edit</span></button>
+
+  <!-- ══════════════ GLOBAL DIALOG: new report ══════════════ -->
+  <div id="scrim" class="scrim" aria-hidden="true"></div>
+  <div id="reportDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgDesc">
+    <div class="flex items-start gap-4">
+      <svg viewBox="0 0 48 48" class="w-14 h-14 flex-none" aria-hidden="true"><path id="dlgShape" fill="var(--md-primary-container)"/></svg>
+      <div><h2 id="dlgTitle" class="headline text-2xl">New report</h2><p id="dlgDesc" class="text-sm text-on-surface-variant mt-1">We'll crunch the numbers and send it to your inbox.</p></div>
+    </div>
+    <form id="reportForm" class="mt-6 flex flex-col gap-5">
+      <label class="tf filled"><input placeholder=" " value="Holiday sales recap" required /><span>Report name</span></label>
+      <div>
+        <div class="label-caps mb-2" id="rtLabel">Type</div>
+        <div class="cgroup" data-single role="group" aria-labelledby="rtLabel">
+          <button type="button" class="sl spring" aria-pressed="true"><span class="ms sel" aria-hidden="true">check</span>Sales</button>
+          <button type="button" class="sl spring" aria-pressed="false">Traffic</button>
+          <button type="button" class="sl spring" aria-pressed="false">Inventory</button>
+        </div>
+      </div>
+      <div>
+        <div class="label-caps mb-2" id="incLabel">Include</div>
+        <div class="flex flex-wrap gap-2" role="group" aria-labelledby="incLabel">
+          <button type="button" class="chip sl spring" data-toggle aria-pressed="true"><span class="ms chk" aria-hidden="true">check</span>Charts</button>
+          <button type="button" class="chip sl spring" data-toggle aria-pressed="true"><span class="ms chk" aria-hidden="true">check</span>Top products</button>
+          <button type="button" class="chip sl spring" data-toggle aria-pressed="false"><span class="ms chk" aria-hidden="true">check</span>Refunds</button>
+          <button type="button" class="chip sl spring" data-toggle aria-pressed="false"><span class="ms chk" aria-hidden="true">check</span>Raw CSV</button>
+        </div>
+      </div>
+      <div>
+        <div class="label-caps mb-2">Detail level</div>
+        <div class="slider" style="--v:.6"><div class="sa"></div><div class="sh"></div><div class="si"></div><div class="lbl" aria-hidden="true">60</div><input type="range" min="0" max="100" value="60" aria-label="Detail level" /></div>
+      </div>
+      <label class="flex items-center justify-between gap-4">
+        <span><span class="font-semibold block">Email me when ready</span><span class="text-xs text-on-surface-variant">rae@bloom.store</span></span>
+        <span class="sw"><input type="checkbox" role="switch" checked /><span class="track"><span class="thumb"><span class="ms" aria-hidden="true">check</span></span></span></span>
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" class="btn btn-sm v-text sl spring" data-close>Cancel</button>
+        <button type="submit" class="btn btn-sm v-filled sl spring"><span class="ms" aria-hidden="true">auto_awesome</span>Create report</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="snack" class="snack" role="status"><span id="snackText"></span><button id="snackBtn">OK</button></div>
+</body>
+</html>

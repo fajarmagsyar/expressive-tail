@@ -1,0 +1,28 @@
+/* Reduce-motion preference set from Settings → Appearance (applied on <html>). */
+
+/* radio cards (plans, theme) — selected card squares off and gains a check */
+.rcard { position: relative; display: block; cursor: pointer; border-radius: var(--r-xl); background: var(--md-surface-container); box-shadow: inset 0 0 0 1px transparent;
+  transition: border-radius var(--sd) var(--sp), background-color .25s, box-shadow .25s, scale var(--sd-fast) var(--sp-fast); isolation: isolate; }
+.rcard:hover { background: var(--md-surface-container-high); }
+.rcard:active { scale: .98; }
+.rcard input { position: absolute; opacity: 0; pointer-events: none; }
+.rcard:has(input:checked) { border-radius: var(--r-md); background: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: inset 0 0 0 2px var(--md-primary); }
+.rcard:has(input:focus-visible) { outline: 3px solid var(--md-secondary); outline-offset: 3px; }
+.rcard .rcheck { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--md-primary); color: var(--md-on-primary);
+  scale: 0; rotate: -90deg; transition: scale var(--sd) var(--sp), rotate var(--sd) var(--sp); }
+.rcard .rcheck .ms { font-size: 18px; font-variation-settings: "FILL" 1, "wght" 700; }
+.rcard:has(input:checked) .rcheck { scale: 1; rotate: 0deg; }
+
+/* avatar shape picker */
+.shape-opt { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--md-surface-container-high); transition: background-color .2s, border-radius var(--sd) var(--sp), scale var(--sd-fast) var(--sp-fast); }
+.shape-opt svg { transition: rotate var(--sd) var(--sp); }
+.shape-opt:hover svg { rotate: 30deg; }
+.shape-opt:active { scale: .9; }
+.shape-opt[aria-checked="true"] { background: var(--md-secondary-container); border-radius: 26px; box-shadow: inset 0 0 0 2px var(--md-secondary); }
+
+/* density demo */
+.density-demo[data-density="compact"] .dd-row { padding-block: 6px; }
+.density-demo .dd-row { transition: padding var(--sd) var(--sp); }
+
+/* keep the "Light" / "System" theme previews light even when the page is dark */
+.et-light { --md-surface: #FDF7FF; --md-primary: #6D3FE0; --md-primary-container: #E8DDFF; --md-tertiary: #B5246E; }

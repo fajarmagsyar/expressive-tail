@@ -1,0 +1,25 @@
+/* Components (UI kit) page */
+.cnav { scrollbar-width: none; }
+.cnav::-webkit-scrollbar { display: none; }
+.cnav button[aria-current="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); box-shadow: none; }
+
+/* indeterminate checkbox */
+.cb input:indeterminate + .box { background: var(--md-primary); box-shadow: none; border-radius: 7px; }
+.cb input:indeterminate + .box .ms { scale: 1; rotate: 0deg; }
+
+/* disabled slider */
+.slider[aria-disabled="true"] { opacity: .38; pointer-events: none; }
+
+/* motion demo */
+.mv-track { position: relative; height: 56px; border-radius: 28px; background: var(--md-surface-container); }
+.mv-box { position: absolute; left: 4px; top: 4px; width: 48px; height: 48px; border-radius: 16px; translate: 0 0; }
+.mv-track[data-on] .mv-box { translate: calc(var(--w, 200px) - 56px) 0; border-radius: 24px; rotate: 180deg; }
+
+/* color swatches */
+.sw-chip { display: flex; flex-direction: column; justify-content: space-between; min-height: 76px; padding: 10px 12px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600; }
+.sw-chip code { font-size: 11px; opacity: .8; font-weight: 500; }
+
+/* shape tiles */
+.shape-tile svg { transition: rotate var(--sd) var(--sp), scale var(--sd) var(--sp); }
+.shape-tile:hover svg { rotate: 30deg; scale: 1.06; }
+.shape-tile:active svg { scale: .9; }

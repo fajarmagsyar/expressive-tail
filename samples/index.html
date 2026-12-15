@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en" data-dir="bloom">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>expressivetail — direction samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- ───────────── Tailwind v4 theme: every utility points at an M3 role token ───────────── -->
+<style type="text/tailwindcss">
+  @custom-variant dark (&:where(.dark, .dark *));
+  @theme inline {
+    --font-sans: "Roboto Flex", system-ui, sans-serif;
+
+    --color-primary: var(--md-primary);
+    --color-on-primary: var(--md-on-primary);
+    --color-primary-container: var(--md-primary-container);
+    --color-on-primary-container: var(--md-on-primary-container);
+    --color-secondary: var(--md-secondary);
+    --color-on-secondary: var(--md-on-secondary);
+    --color-secondary-container: var(--md-secondary-container);
+    --color-on-secondary-container: var(--md-on-secondary-container);
+    --color-tertiary: var(--md-tertiary);
+    --color-on-tertiary: var(--md-on-tertiary);
+    --color-tertiary-container: var(--md-tertiary-container);
+    --color-on-tertiary-container: var(--md-on-tertiary-container);
+    --color-surface: var(--md-surface);
+    --color-surface-container-low: var(--md-surface-container-low);
+    --color-surface-container: var(--md-surface-container);
+    --color-surface-container-high: var(--md-surface-container-high);
+    --color-surface-container-highest: var(--md-surface-container-highest);
+    --color-on-surface: var(--md-on-surface);
+    --color-on-surface-variant: var(--md-on-surface-variant);
+    --color-outline: var(--md-outline);
+    --color-outline-variant: var(--md-outline-variant);
+    --color-inverse-surface: var(--md-inverse-surface);
+    --color-inverse-on-surface: var(--md-inverse-on-surface);
+
+    --radius-xs: var(--r-xs);
+    --radius-sm: var(--r-sm);
+    --radius-md: var(--r-md);
+    --radius-lg: var(--r-lg);
+    --radius-xl: var(--r-xl);
+    --radius-2xl: var(--r-2xl);
+  }
+</style>
+
+<style>
+/* ═════════════════════════ DIRECTION TOKENS ═════════════════════════ */
+:root { --sp: ease; --sd: 400ms; }
+
+/* ── Bloom: soft, bouncy, botanical (violet / pink) ── */
+[data-dir="bloom"] {
+  --md-primary:#6D3FE0; --md-on-primary:#FFFFFF; --md-primary-container:#E8DDFF; --md-on-primary-container:#22005D;
+  --md-secondary:#6E5A86; --md-on-secondary:#FFFFFF; --md-secondary-container:#EEDCFF; --md-on-secondary-container:#27173F;
+  --md-tertiary:#B5246E; --md-on-tertiary:#FFFFFF; --md-tertiary-container:#FFD8E7; --md-on-tertiary-container:#3E0021;
+  --md-surface:#FDF7FF; --md-surface-container-low:#F8F1FD; --md-surface-container:#F2EBF8; --md-surface-container-high:#ECE5F2; --md-surface-container-highest:#E6DFEC;
+  --md-on-surface:#1D1A22; --md-on-surface-variant:#4A4456; --md-outline:#7B7487; --md-outline-variant:#CCC3D8;
+  --md-inverse-surface:#322F37; --md-inverse-on-surface:#F5EEFA;
+  --k:1.25; --r-xs:8px; --r-sm:16px; --r-md:24px; --r-lg:32px; --r-xl:44px; --r-2xl:56px;
+  --card-r:44px; --chip-r:16px; --chip-r-on:16px; --tf-r:20px; --st-r:8px; --track-r:16px; --thumb-r:999px; --fab-r:20px;
+  --d-wdth:112; --d-wght:720; --d-track:-0.035em; --d-case:none; --d-scale:1;
+  --h-wdth:106; --h-wght:620; --btn-wdth:104;
+}
+[data-dir="bloom"].dark {
+  --md-primary:#CFBCFF; --md-on-primary:#3A0093; --md-primary-container:#5225C7; --md-on-primary-container:#E8DDFF;
+  --md-secondary:#D9BFF5; --md-on-secondary:#3D2C55; --md-secondary-container:#55426D; --md-on-secondary-container:#EEDCFF;
+  --md-tertiary:#FFB0CF; --md-on-tertiary:#640039; --md-tertiary-container:#8E0052; --md-on-tertiary-container:#FFD8E7;
+  --md-surface:#15121A; --md-surface-container-low:#1D1A22; --md-surface-container:#221E27; --md-surface-container-high:#2C2832; --md-surface-container-highest:#37333D;
+  --md-on-surface:#E7E0EC; --md-on-surface-variant:#CCC3D8; --md-outline:#968EA2; --md-outline-variant:#4A4456;
+  --md-inverse-surface:#E7E0EC; --md-inverse-on-surface:#322F37;
+}
+
+/* ── Kinetic: loud, fast, high-contrast (lime / electric violet) ── */
+[data-dir="kinetic"] {
+  --md-primary:#2F6A00; --md-on-primary:#FFFFFF; --md-primary-container:#C6FF5E; --md-on-primary-container:#0D2000;
+  --md-secondary:#1E2A12; --md-on-secondary:#E4F7CC; --md-secondary-container:#D3EBBE; --md-on-secondary-container:#0E1F05;
+  --md-tertiary:#5B3CC4; --md-on-tertiary:#FFFFFF; --md-tertiary-container:#E6DEFF; --md-on-tertiary-container:#170065;
+  --md-surface:#F8FBEE; --md-surface-container-low:#F2F5E7; --md-surface-container:#ECF0E1; --md-surface-container-high:#E6EADB; --md-surface-container-highest:#E0E4D5;
+  --md-on-surface:#161B10; --md-on-surface-variant:#424938; --md-outline:#727967; --md-outline-variant:#C2C9B4;
+  --md-inverse-surface:#2C3226; --md-inverse-on-surface:#EEF3E2;
+  --k:.55; --r-xs:4px; --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:36px; --r-2xl:48px;
+  --card-r:40px 40px 40px 6px; --chip-r:6px; --chip-r-on:16px; --tf-r:6px; --st-r:4px; --track-r:10px; --thumb-r:6px; --fab-r:12px;
+  --d-wdth:151; --d-wght:960; --d-track:-0.025em; --d-case:uppercase; --d-scale:.8;
+  --h-wdth:140; --h-wght:860; --btn-wdth:124;
+}
+[data-dir="kinetic"].dark {
+  --md-primary:#B4F06A; --md-on-primary:#153800; --md-primary-container:#C6FF5E; --md-on-primary-container:#0D2000;
+  --md-secondary:#E4F7CC; --md-on-secondary:#1E2A12; --md-secondary-container:#34472A; --md-on-secondary-container:#D3EBBE;
+  --md-tertiary:#CBBEFF; --md-on-tertiary:#2D0F8F; --md-tertiary-container:#7B5CFF; --md-on-tertiary-container:#FFFFFF;
+  --md-surface:#0F120B; --md-surface-container-low:#171B12; --md-surface-container:#1B2016; --md-surface-container-high:#262B20; --md-surface-container-highest:#31362A;
+  --md-on-surface:#E0E4D5; --md-on-surface-variant:#C2C9B4; --md-outline:#8C9381; --md-outline-variant:#424938;
+  --md-inverse-surface:#E0E4D5; --md-inverse-on-surface:#2C3226;
+}
+
+/* ── Ember: warm, calm, editorial (terracotta / mustard) ── */
+[data-dir="ember"] {
+  --md-primary:#A33E17; --md-on-primary:#FFFFFF; --md-primary-container:#FFDBCF; --md-on-primary-container:#3A0B00;
+  --md-secondary:#77574C; --md-on-secondary:#FFFFFF; --md-secondary-container:#FFDBCF; --md-on-secondary-container:#2C160D;
+  --md-tertiary:#6C5E0F; --md-on-tertiary:#FFFFFF; --md-tertiary-container:#F6E388; --md-on-tertiary-container:#211B00;
+  --md-surface:#FFF8F5; --md-surface-container-low:#FFF1EB; --md-surface-container:#FCEAE3; --md-surface-container-high:#F7E4DD; --md-surface-container-highest:#F1DED7;
+  --md-on-surface:#231915; --md-on-surface-variant:#53433E; --md-outline:#85736D; --md-outline-variant:#D8C2BA;
+  --md-inverse-surface:#392E2A; --md-inverse-on-surface:#FFEDE7;
+  --k:1; --r-xs:6px; --r-sm:12px; --r-md:20px; --r-lg:28px; --r-xl:36px; --r-2xl:44px;
+  --card-r:32px; --chip-r:10px; --chip-r-on:20px; --tf-r:12px; --st-r:8px; --track-r:16px; --thumb-r:999px; --fab-r:16px;
+  --d-wdth:30; --d-wght:820; --d-track:-0.01em; --d-case:none; --d-scale:1.3;
+  --h-wdth:62; --h-wght:720; --btn-wdth:84;
+}
+[data-dir="ember"].dark {
+  --md-primary:#FFB59C; --md-on-primary:#5E1700; --md-primary-container:#FF7A4D; --md-on-primary-container:#2A0800;
+  --md-secondary:#E7BDB0; --md-on-secondary:#442A21; --md-secondary-container:#5D4036; --md-on-secondary-container:#FFDBCF;
+  --md-tertiary:#D9C76F; --md-on-tertiary:#393000; --md-tertiary-container:#524600; --md-on-tertiary-container:#F6E388;
+  --md-surface:#1A110E; --md-surface-container-low:#231915; --md-surface-container:#271D19; --md-surface-container-high:#322823; --md-surface-container-highest:#3D322E;
+  --md-on-surface:#F1DED7; --md-on-surface-variant:#D8C2BA; --md-outline:#A08D86; --md-outline-variant:#53433E;
+  --md-inverse-surface:#F1DED7; --md-inverse-on-surface:#392E2A;
+}
+
+/* ═════════════════════════ BASE ═════════════════════════ */
+html { background: var(--md-surface); color: var(--md-on-surface); transition: background-color .4s, color .4s; }
+body { font-family: "Roboto Flex", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1;
+  display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; user-select: none;
+  font-variation-settings: "FILL" var(--fill, 0), "wght" 500, "GRAD" 0, "opsz" 24; transition: font-variation-settings .3s, rotate var(--sd) var(--sp), scale var(--sd) var(--sp); }
+.display { font-variation-settings: "wdth" var(--d-wdth), "opsz" 144; font-weight: var(--d-wght); letter-spacing: var(--d-track); line-height: .9; text-transform: var(--d-case); }
+.headline { font-variation-settings: "wdth" var(--h-wdth), "opsz" 40; font-weight: var(--h-wght); letter-spacing: -0.01em; }
+.card { border-radius: var(--card-r); transition: border-radius var(--sd) var(--sp), background-color .4s; }
+
+.spring { transition: border-radius var(--sd) var(--sp), transform var(--sd) var(--sp), scale var(--sd) var(--sp), translate var(--sd) var(--sp),
+  rotate var(--sd) var(--sp), flex-grow var(--sd) var(--sp), width var(--sd) var(--sp), height var(--sd) var(--sp), padding var(--sd) var(--sp),
+  gap var(--sd) var(--sp), margin var(--sd) var(--sp), opacity .2s linear, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+
+/* state layer, shared */
+.sl { position: relative; isolation: isolate; overflow: hidden; -webkit-tap-highlight-color: transparent; cursor: pointer; user-select: none; }
+.sl::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; transition: opacity .15s; z-index: -1; pointer-events: none; }
+.sl:hover::before { opacity: .08; } .sl:active::before { opacity: .14; }
+.sl:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
+
+/* ═════════════════════════ BUTTONS (shape morph: round → square → pressed) ═════════════════════════ */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font-weight: 620;
+  font-variation-settings: "wdth" var(--btn-wdth); border-radius: var(--rr, var(--round)); }
+.btn.sq, .btn[aria-pressed="true"] { --rr: var(--square); }
+.btn:active { --rr: var(--press) !important; }
+.btn-xs { height: 32px; padding: 0 12px; font-size: 14px; --round: 16px; --square: calc(12px * var(--k)); --press: calc(8px * var(--k)); } .btn-xs .ms { font-size: 20px; }
+.btn-sm { height: 40px; padding: 0 16px; font-size: 14px; --round: 20px; --square: calc(12px * var(--k)); --press: calc(8px * var(--k)); } .btn-sm .ms { font-size: 20px; }
+.btn-md { height: 56px; padding: 0 24px; font-size: 16px; --round: 28px; --square: calc(16px * var(--k)); --press: calc(12px * var(--k)); }
+.btn-lg { height: 96px; padding: 0 44px; font-size: 24px; gap: 12px; --round: 48px; --square: calc(28px * var(--k)); --press: calc(16px * var(--k)); } .btn-lg .ms { font-size: 32px; }
+.btn-xl { height: 136px; padding: 0 60px; font-size: 32px; gap: 16px; --round: 68px; --square: calc(28px * var(--k)); --press: calc(16px * var(--k)); } .btn-xl .ms { font-size: 40px; }
+
+.v-filled { background: var(--md-primary); color: var(--md-on-primary); }
+.v-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.v-tertiary { background: var(--md-tertiary); color: var(--md-on-tertiary); }
+.v-outlined { box-shadow: inset 0 0 0 1px var(--md-outline-variant); color: var(--md-on-surface-variant); }
+.v-text { color: var(--md-primary); }
+.v-elevated { background: var(--md-surface-container-low); color: var(--md-primary); box-shadow: 0 1px 3px rgb(0 0 0 / .18), 0 1px 1px rgb(0 0 0 / .06); }
+.v-toggle { background: var(--md-surface-container-high); color: var(--md-on-surface-variant); }
+.v-toggle[aria-pressed="true"] { background: var(--md-primary); color: var(--md-on-primary); --fill: 1; }
+
+/* icon buttons: narrow / default / wide */
+.ibtn { height: 40px; width: 40px; display: inline-grid; place-items: center; border-radius: var(--rr, 20px); --square: calc(12px * var(--k)); }
+.ibtn.narrow { width: 32px; } .ibtn.wide { width: 52px; }
+.ibtn.lgx { height: 56px; width: 56px; --rr: 28px; --square: calc(16px * var(--k)); }
+.ibtn[aria-pressed="true"] { --rr: var(--square); }
+.ibtn:active { --rr: calc(8px * var(--k)) !important; }
+
+/* standard button group — pressed button widens, neighbours yield */
+.sgroup { display: flex; gap: 8px; }
+.sgroup > * { flex: 1 1 0; min-width: 0; }
+.sgroup > *:active { flex-grow: 1.6; }
+
+/* connected button group */
+.cgroup { display: flex; gap: 2px; }
+.cgroup > button { flex: 1 1 auto; height: 40px; padding: 0 16px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  --inner: calc(8px * var(--k)); border-radius: var(--inner); background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-variation-settings: "wdth" var(--btn-wdth); }
+.cgroup > button:first-child { border-top-left-radius: 20px; border-bottom-left-radius: 20px; }
+.cgroup > button:last-child { border-top-right-radius: 20px; border-bottom-right-radius: 20px; }
+.cgroup > button:active { --inner: 3px; }
+.cgroup > button[aria-pressed="true"] { border-radius: 20px; background: var(--md-secondary); color: var(--md-on-secondary); --fill: 1; }
+.cgroup > button .ms { font-size: 18px; }
+.cgroup.big > button { height: 56px; padding: 0 22px; font-size: 16px; }
+.cgroup.big > button:first-child { border-top-left-radius: 28px; border-bottom-left-radius: 28px; }
+.cgroup.big > button:last-child { border-top-right-radius: 28px; border-bottom-right-radius: 28px; }
+.cgroup.big > button[aria-pressed="true"] { border-radius: 28px; }
+
+/* split button */
+.split { display: inline-flex; gap: 2px; position: relative; }
+.split > .lead { border-radius: var(--h2) var(--in) var(--in) var(--h2); --in: calc(4px * var(--k)); }
+.split > .trail { border-radius: var(--in) var(--h2) var(--h2) var(--in); --in: calc(4px * var(--k)); padding: 0; aspect-ratio: 1 / 1; padding-inline: 0; }
+.split > .lead:active, .split > .trail:active { --in: 2px; }
+.split > .trail[aria-expanded="true"] { border-radius: var(--h2); }
+.split > .trail[aria-expanded="true"] .ms { rotate: 180deg; }
+.split.s-sm { --h2: 20px; } .split.s-md { --h2: 28px; }
+.split.s-md > .trail { width: 56px; } .split.s-sm > .trail { width: 44px; }
+.menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 180px; padding: 6px; border-radius: var(--r-md); background: var(--md-surface-container-high);
+  box-shadow: 0 6px 24px rgb(0 0 0 / .18); transform-origin: top right; scale: .6; opacity: 0; pointer-events: none; z-index: 30; }
+.menu.open { scale: 1; opacity: 1; pointer-events: auto; }
+.menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: var(--r-sm); font-size: 14px; text-align: left; }
+.menu button .ms { font-size: 20px; color: var(--md-on-surface-variant); }
+
+/* ═════════════════════════ SELECTION ═════════════════════════ */
+.sw { display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sw input { position: absolute; opacity: 0; pointer-events: none; }
+.sw .track { position: relative; display: block; width: 52px; height: 32px; border-radius: var(--track-r); background: var(--md-surface-container-highest);
+  box-shadow: inset 0 0 0 2px var(--md-outline); transition: background-color .25s, box-shadow .25s, border-radius var(--sd) var(--sp); }
+.sw .thumb { position: absolute; top: 50%; left: 8px; width: 16px; height: 16px; translate: 0 -50%; border-radius: var(--thumb-r); background: var(--md-outline);
+  display: grid; place-items: center; color: var(--md-primary);
+  transition: left var(--sd) var(--sp), width var(--sd) var(--sp), height var(--sd) var(--sp), background-color .25s, border-radius var(--sd) var(--sp); }
+.sw .thumb .ms { font-size: 16px; opacity: 0; scale: .3; transition: opacity .2s, scale var(--sd) var(--sp); --fill: 1; }
+.sw input:checked + .track { background: var(--md-primary); box-shadow: inset 0 0 0 2px var(--md-primary); }
+.sw input:checked + .track .thumb { left: 24px; width: 24px; height: 24px; background: var(--md-on-primary); }
+.sw input:checked + .track .thumb .ms { opacity: 1; scale: 1; }
+.sw:active .thumb { width: 28px !important; height: 28px !important; left: 2px; }
+.sw:active input:checked + .track .thumb { left: 22px; }
+.sw input:focus-visible + .track { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
+
+.chip { height: 32px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: var(--chip-r); font-size: 14px; font-weight: 560;
+  box-shadow: inset 0 0 0 1px var(--md-outline-variant); color: var(--md-on-surface-variant); }
+.chip .ms { font-size: 18px; width: 0; opacity: 0; margin-right: 0; overflow: hidden; --fill: 1; }
+.chip[aria-pressed="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); box-shadow: none; padding-left: 10px; border-radius: var(--chip-r-on); }
+.chip[aria-pressed="true"] .ms { width: 18px; opacity: 1; margin-right: 6px; }
+.chip .ms { transition: width var(--sd) var(--sp), margin var(--sd) var(--sp), opacity .2s; }
+
+/* text fields */
+.tf { position: relative; display: block; }
+.tf input { width: 100%; height: 56px; padding: 22px 16px 6px; font-size: 16px; color: var(--md-on-surface); outline: none; background: transparent; }
+.tf.filled input { background: var(--md-surface-container-highest); border-radius: var(--tf-r) var(--tf-r) 0 0; box-shadow: inset 0 -1px 0 var(--md-on-surface-variant); }
+.tf.filled input:focus { box-shadow: inset 0 -3px 0 var(--md-primary); }
+.tf.outlined input { border-radius: var(--tf-r); box-shadow: inset 0 0 0 1px var(--md-outline); padding: 16px; }
+.tf.outlined input:focus { box-shadow: inset 0 0 0 2px var(--md-primary); }
+.tf > span { position: absolute; left: 16px; top: 18px; font-size: 16px; color: var(--md-on-surface-variant); pointer-events: none; transform-origin: left top;
+  transition: translate var(--sd) var(--sp), scale var(--sd) var(--sp), color .2s; background: inherit; }
+.tf.filled input:focus + span, .tf.filled input:not(:placeholder-shown) + span { translate: 0 -10px; scale: .75; }
+.tf.outlined > span { padding: 0 4px; left: 12px; }
+.tf.outlined input:focus + span, .tf.outlined input:not(:placeholder-shown) + span { translate: 0 -27px; scale: .75; background: var(--md-surface-container-low); }
+.tf input:focus + span { color: var(--md-primary); }
+
+/* slider (M3 Expressive: thick track, gap around a bar handle, stop indicator) */
+.slider { position: relative; display: flex; align-items: center; gap: 6px; height: var(--hh, 44px); --th: 16px; touch-action: none; }
+.slider .sa { height: var(--th); width: calc((100% - 16px) * var(--v, .4)); border-radius: var(--st-r) 2px 2px var(--st-r); background: var(--md-primary); flex: none; position: relative; min-width: 0; }
+.slider .sh { width: 4px; height: var(--hh, 44px); border-radius: 2px; background: var(--md-primary); flex: none; transition: width var(--sd) var(--sp); }
+.slider .si { flex: 1; height: var(--th); border-radius: 2px var(--st-r) var(--st-r) 2px; background: var(--md-secondary-container); position: relative; }
+.slider .si::after { content: ""; position: absolute; right: calc(var(--th) / 2 - 2px); top: 50%; width: 4px; height: 4px; border-radius: 2px; translate: 0 -50%; background: var(--md-primary); }
+.slider:active .sh { width: 2px; }
+.slider input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.slider .lbl { position: absolute; bottom: calc(100% + 4px); left: calc((100% - 16px) * var(--v, .4) + 8px); translate: -50% 0; padding: 6px 12px; border-radius: 999px;
+  background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); font-size: 13px; font-weight: 600; scale: .4; opacity: 0; transform-origin: bottom center; pointer-events: none;
+  transition: scale var(--sd) var(--sp), opacity .15s; }
+.slider:active .lbl, .slider:focus-within .lbl { scale: 1; opacity: 1; }
+.slider.xl { --th: 40px; --hh: 56px; }
+.slider.xl .sa .ms { position: absolute; left: 10px; top: 50%; translate: 0 -50%; color: var(--md-on-primary); font-size: 20px; --fill: 1; }
+
+/* FAB + menu */
+.fab { width: 56px; height: 56px; display: grid; place-items: center; border-radius: var(--fab-r); background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
+  box-shadow: 0 3px 8px rgb(0 0 0 / .18), 0 1px 3px rgb(0 0 0 / .12); }
+.fab[aria-expanded="true"] { border-radius: 28px; background: var(--md-tertiary); color: var(--md-on-tertiary); }
+.fab[aria-expanded="true"] .ms { rotate: 90deg; }
+.fab-item { height: 56px; padding: 0 20px 0 16px; display: inline-flex; align-items: center; gap: 10px; border-radius: 28px; font-weight: 600; font-size: 15px;
+  background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); opacity: 0; translate: 0 24px; scale: .5; transform-origin: right center; pointer-events: none;
+  transition: opacity .15s, translate var(--sd) var(--sp), scale var(--sd) var(--sp); transition-delay: calc(var(--i) * 35ms); }
+.fabmenu.open .fab-item { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
+
+/* nav bar */
+.nav-i .ind { position: relative; isolation: isolate; width: 56px; height: 32px; display: grid; place-items: center; }
+.nav-i .ind::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: var(--md-secondary-container); scale: .3 1; opacity: 0; transition: scale var(--sd) var(--sp), opacity .15s; }
+.nav-i[aria-current="true"] .ind { color: var(--md-on-secondary-container); --fill: 1; }
+.nav-i[aria-current="true"] .ind::before { scale: 1 1; opacity: 1; }
+.nav-i[aria-current="true"] .lab { font-weight: 760; color: var(--md-on-surface); }
+
+/* expressive list (segmented) */
+.xlist > * { border-radius: var(--r-xs); }
+.xlist > *:first-child { border-top-left-radius: var(--r-lg); border-top-right-radius: var(--r-lg); }
+.xlist > *:last-child { border-bottom-left-radius: var(--r-lg); border-bottom-right-radius: var(--r-lg); }
+.xlist > *:active { border-radius: var(--r-lg); }
+
+/* carousel */
+.carousel > * { flex: 1 1 0; min-width: 0; }
+.carousel > [data-active] { flex-grow: 5; }
+.carousel .cap { padding: 10px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--md-surface) 88%, transparent); color: var(--md-on-surface); backdrop-filter: blur(8px); opacity: 0; translate: 0 8px; transition: opacity .2s, translate var(--sd) var(--sp); }
+.carousel > [data-active] .cap { opacity: 1; translate: 0 0; }
+
+.snack { position: fixed; left: 50%; bottom: 24px; translate: -50% calc(100% + 48px); padding: 14px 16px 14px 20px; border-radius: var(--r-sm); background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
+  display: flex; gap: 16px; align-items: center; font-size: 14px; z-index: 100; box-shadow: 0 6px 20px rgb(0 0 0 / .25); transition: translate var(--sd) var(--sp); }
+.snack.show { translate: -50% 0; }
+
+@keyframes spin { to { rotate: 360deg; } }
+.spin-slow { animation: spin 40s linear infinite; transform-box: fill-box; transform-origin: center; }
+.spin-rev { animation: spin 28s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+.tile svg { transition: rotate var(--sd) var(--sp), scale var(--sd) var(--sp); }
+.tile:hover svg { rotate: 45deg; scale: 1.08; }
+.tile:active svg { scale: .9; }
+@media (prefers-reduced-motion: reduce) { .spin-slow, .spin-rev { animation: none; } }
+</style>
+</head>
+
+<body class="min-h-screen">
+<!-- reusable clip paths, generated by JS -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs id="clips"></defs></svg>
+
+<!-- ═════════════ TOP APP BAR ═════════════ -->
+<header class="sticky top-0 z-40 bg-surface/85 backdrop-blur-xl">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
+    <div class="flex items-center gap-3 mr-auto">
+      <svg viewBox="0 0 40 40" class="w-10 h-10"><path class="spin-slow" fill="var(--md-primary)" data-shape="cookie9" data-cx="20" data-cy="20" data-r="19"/></svg>
+      <div>
+        <div class="headline text-lg leading-none">expressivetail</div>
+        <div class="text-xs text-on-surface-variant mt-1">Pick a direction · M3 Expressive × Tailwind v4</div>
+      </div>
+    </div>
+    <div class="cgroup big" id="dirSwitch" role="group" aria-label="Design direction">
+      <button class="sl spring" data-dir="bloom" aria-pressed="true"><span class="ms">local_florist</span>A · Bloom</button>
+      <button class="sl spring" data-dir="kinetic" aria-pressed="false"><span class="ms">bolt</span>B · Kinetic</button>
+      <button class="sl spring" data-dir="ember" aria-pressed="false"><span class="ms">local_fire_department</span>C · Ember</button>
+    </div>
+    <button class="ibtn lgx sl spring v-toggle" id="themeBtn" aria-pressed="false" aria-label="Toggle dark mode"><span class="ms">dark_mode</span></button>
+  </div>
+</header>
+
+<main class="mx-auto max-w-[1440px] px-4 sm:px-6 pb-24 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+  <!-- ═════════════ HERO ═════════════ -->
+  <section class="card lg:col-span-8 bg-primary-container text-on-primary-container relative overflow-hidden p-8 sm:p-12 min-h-[480px] grid md:grid-cols-[1.25fr_1fr] gap-6">
+    <div class="relative z-10 flex flex-col justify-between gap-8">
+      <div>
+        <span class="inline-flex items-center gap-2 h-8 px-3 rounded-full bg-on-primary-container/10 text-sm font-semibold">
+          <span class="ms text-[18px]" style="--fill:1" id="dirIcon">local_florist</span><span id="dirTag">Soft · bouncy · botanical</span>
+        </span>
+        <h1 class="display mt-6" style="font-size: calc(clamp(44px, 5.8vw, 92px) * var(--d-scale))">Expressive<br/>by default.</h1>
+        <p class="mt-6 max-w-md text-lg opacity-80" id="dirBlurb">Rounded to the extreme, springy motion, and petal shapes everywhere. It feels friendly and playful.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="btn btn-lg v-filled sl spring" data-snack="Primary action: the shape squares off while pressed"><span class="ms" style="--fill:1">auto_awesome</span>Get started</button>
+        <button class="btn btn-md v-tonal sl spring" data-snack="Tonal action">Browse</button>
+        <button class="ibtn lgx sl spring v-outlined" style="box-shadow: inset 0 0 0 1px currentColor" aria-label="Play"><span class="ms">play_arrow</span></button>
+      </div>
+    </div>
+    <div class="relative min-h-[300px]" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full overflow-visible">
+        <g class="spin-slow"><path data-morph="hero0" data-cx="230" data-cy="170" data-r="165" fill="var(--md-primary)"/></g>
+        <g class="spin-rev"><path data-morph="hero1" data-cx="95" data-cy="300" data-r="85" fill="var(--md-tertiary)"/></g>
+        <g class="spin-slow"><path data-morph="hero2" data-cx="330" data-cy="345" data-r="52" fill="var(--md-on-primary-container)"/></g>
+      </svg>
+      <span class="ms absolute text-on-primary" style="left:57.5%; top:42.5%; translate:-50% -50%; font-size:72px; --fill:1">favorite</span>
+    </div>
+  </section>
+
+  <!-- ═════════════ LOADING ═════════════ -->
+  <section class="card lg:col-span-4 bg-surface-container-low p-7 flex flex-col">
+    <div class="flex items-baseline justify-between">
+      <h2 class="headline text-2xl">Loading</h2><span class="text-xs text-on-surface-variant">morphing shapes · wavy</span>
+    </div>
+    <div class="flex-1 grid grid-cols-2 gap-3 mt-6">
+      <div class="rounded-xl bg-surface-container-high grid place-items-center p-4">
+        <div class="rounded-full bg-primary-container p-3"><svg viewBox="0 0 48 48" class="w-20 h-20"><path data-loader fill="var(--md-primary)"/></svg></div>
+        <span class="text-xs text-on-surface-variant mt-2">Contained</span>
+      </div>
+      <div class="rounded-xl bg-surface-container-high grid place-items-center p-4">
+        <svg viewBox="0 0 48 48" class="w-24 h-24"><path data-loader data-seq="1" fill="var(--md-tertiary)"/></svg>
+        <span class="text-xs text-on-surface-variant mt-2">Indicator</span>
+      </div>
+      <div class="rounded-xl bg-surface-container-high grid place-items-center p-4">
+        <svg viewBox="0 0 48 48" class="w-20 h-20" data-cwave></svg>
+        <span class="text-xs text-on-surface-variant mt-2">Wavy circular</span>
+      </div>
+      <div class="rounded-xl bg-surface-container-high grid place-items-center p-4">
+        <svg viewBox="0 0 48 48" class="w-20 h-20" data-cwave data-indet></svg>
+        <span class="text-xs text-on-surface-variant mt-2">Indeterminate</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ BUTTONS ═════════════ -->
+  <section class="card lg:col-span-7 bg-surface-container-low p-7">
+    <div class="flex items-baseline justify-between">
+      <h2 class="headline text-2xl">Buttons</h2><span class="text-xs text-on-surface-variant">press & hold any of them</span>
+    </div>
+    <div class="mt-6 flex flex-wrap items-end gap-3">
+      <button class="btn btn-xs v-filled sl spring">XSmall</button>
+      <button class="btn btn-sm v-filled sl spring">Small</button>
+      <button class="btn btn-md v-filled sl spring"><span class="ms">add</span>Medium</button>
+      <button class="btn btn-lg v-filled sl spring"><span class="ms">send</span>Large</button>
+      <button class="btn btn-xl v-tertiary sl spring"><span class="ms" style="--fill:1">bolt</span>XL</button>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button class="btn btn-sm v-filled sl spring">Filled</button>
+      <button class="btn btn-sm v-tonal sl spring">Tonal</button>
+      <button class="btn btn-sm v-elevated sl spring">Elevated</button>
+      <button class="btn btn-sm v-outlined sl spring">Outlined</button>
+      <button class="btn btn-sm v-text sl spring">Text</button>
+      <button class="btn btn-sm v-filled sq sl spring">Square</button>
+    </div>
+    <div class="mt-7 grid sm:grid-cols-2 gap-6">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-3">Toggle buttons · round ↔ square</div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-md v-toggle sl spring" data-toggle aria-pressed="true"><span class="ms">favorite</span>Liked</button>
+          <button class="btn btn-md v-toggle sl spring" data-toggle aria-pressed="false"><span class="ms">bookmark</span>Save</button>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-3">Icon buttons · narrow / default / wide</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="ibtn narrow v-toggle sl spring" data-toggle aria-pressed="false" aria-label="Star"><span class="ms">star</span></button>
+          <button class="ibtn v-toggle sl spring" data-toggle aria-pressed="true" aria-label="Heart"><span class="ms">favorite</span></button>
+          <button class="ibtn wide v-toggle sl spring" data-toggle aria-pressed="false" aria-label="Pin"><span class="ms">push_pin</span></button>
+          <button class="ibtn lgx v-filled sl spring" aria-label="Edit"><span class="ms">edit</span></button>
+          <button class="ibtn lgx v-tonal sl spring" data-toggle aria-pressed="false" aria-label="Mic"><span class="ms">mic</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ BUTTON GROUPS ═════════════ -->
+  <section class="card lg:col-span-5 bg-surface-container-low p-7 flex flex-col gap-6">
+    <div class="flex items-baseline justify-between">
+      <h2 class="headline text-2xl">Groups & split</h2><span class="text-xs text-on-surface-variant">neighbours react</span>
+    </div>
+    <div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-3">Standard group · pressed one grows</div>
+      <div class="sgroup">
+        <button class="btn btn-md v-tonal sl spring" aria-label="Previous"><span class="ms">skip_previous</span></button>
+        <button class="btn btn-md v-filled sl spring" aria-label="Play"><span class="ms" style="--fill:1">play_arrow</span></button>
+        <button class="btn btn-md v-tonal sl spring" aria-label="Next"><span class="ms">skip_next</span></button>
+      </div>
+    </div>
+    <div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-3">Connected group · single select</div>
+      <div class="cgroup" data-single>
+        <button class="sl spring" aria-pressed="false">Day</button>
+        <button class="sl spring" aria-pressed="true"><span class="ms">check</span>Week</button>
+        <button class="sl spring" aria-pressed="false">Month</button>
+        <button class="sl spring" aria-pressed="false">Year</button>
+      </div>
+    </div>
+    <div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-3">Split buttons</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="split s-md">
+          <button class="btn btn-md v-filled lead sl spring"><span class="ms">edit</span>Compose</button>
+          <button class="btn btn-md v-filled trail sl spring" data-split aria-expanded="false" aria-label="More"><span class="ms">keyboard_arrow_down</span></button>
+          <div class="menu spring">
+            <button class="sl"><span class="ms">mail</span>New email</button>
+            <button class="sl"><span class="ms">event</span>New event</button>
+            <button class="sl"><span class="ms">task_alt</span>New task</button>
+          </div>
+        </div>
+        <div class="split s-sm">
+          <button class="btn btn-sm v-tonal lead sl spring">Share</button>
+          <button class="btn btn-sm v-tonal trail sl spring" data-split aria-expanded="false" aria-label="More"><span class="ms">keyboard_arrow_down</span></button>
+          <div class="menu spring">
+            <button class="sl"><span class="ms">link</span>Copy link</button>
+            <button class="sl"><span class="ms">qr_code_2</span>QR code</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ INPUTS ═════════════ -->
+  <section class="card lg:col-span-5 bg-surface-container-low p-7 flex flex-col gap-6">
+    <div class="flex items-baseline justify-between">
+      <h2 class="headline text-2xl">Inputs</h2><span class="text-xs text-on-surface-variant">fields · switches · chips</span>
+    </div>
+    <label class="flex items-center gap-3 h-14 pl-4 pr-2 rounded-full bg-surface-container-high">
+      <span class="ms text-on-surface-variant">search</span>
+      <input class="flex-1 bg-transparent outline-none text-base placeholder:text-on-surface-variant" placeholder="Search components" />
+      <svg viewBox="0 0 40 40" class="w-10 h-10"><path data-shape="cookie4" data-cx="20" data-cy="20" data-r="19" fill="var(--md-tertiary-container)"/><text x="20" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-on-tertiary-container)">ET</text></svg>
+    </label>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <label class="tf filled"><input placeholder=" " value="Ada Lovelace" /><span>Full name</span></label>
+      <label class="tf outlined bg-surface-container-low"><input placeholder=" " /><span>Email</span></label>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <label class="sw"><input type="checkbox" checked /><span class="track"><span class="thumb"><span class="ms">check</span></span></span></label>
+      <label class="sw"><input type="checkbox" /><span class="track"><span class="thumb"><span class="ms">check</span></span></span></label>
+      <span class="text-sm text-on-surface-variant">Wi-Fi · Bluetooth</span>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button class="chip sl spring" data-toggle aria-pressed="true"><span class="ms">check</span>Vegan</button>
+      <button class="chip sl spring" data-toggle aria-pressed="false"><span class="ms">check</span>Gluten-free</button>
+      <button class="chip sl spring" data-toggle aria-pressed="false"><span class="ms">check</span>Spicy</button>
+      <button class="chip sl spring" data-toggle aria-pressed="true"><span class="ms">check</span>Under 30 min</button>
+    </div>
+  </section>
+
+  <!-- ═════════════ PROGRESS + SLIDERS ═════════════ -->
+  <section class="card lg:col-span-7 bg-surface-container-low p-7 flex flex-col gap-7">
+    <div class="flex items-baseline justify-between">
+      <h2 class="headline text-2xl">Progress & sliders</h2><span class="text-xs text-on-surface-variant">drag the sliders</span>
+    </div>
+    <div class="space-y-5">
+      <div><div class="flex justify-between text-sm mb-2"><span class="font-semibold">Uploading assets</span><span class="text-on-surface-variant" id="pctLbl">0%</span></div><svg class="w-full h-4 block" data-wave></svg></div>
+      <div><div class="text-sm mb-2 font-semibold">Syncing (indeterminate)</div><svg class="w-full h-4 block" data-wave data-indet></svg></div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-x-8 gap-y-8 pt-4">
+      <div><div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2">Standard</div>
+        <div class="slider" style="--v:.4"><div class="sa"></div><div class="sh"></div><div class="si"></div><div class="lbl">40</div><input type="range" min="0" max="100" value="40" aria-label="Standard slider" /></div></div>
+      <div><div class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2">XL with icon</div>
+        <div class="slider xl" style="--v:.7"><div class="sa"><span class="ms">volume_up</span></div><div class="sh"></div><div class="si"></div><div class="lbl">70</div><input type="range" min="0" max="100" value="70" aria-label="Volume" /></div></div>
+    </div>
+  </section>
+
+  <!-- ═════════════ PHONE: nav bar, toolbar, FAB menu, carousel, list ═════════════ -->
+  <section class="card lg:col-span-5 lg:row-span-2 bg-surface-container p-7 flex flex-col items-center">
+    <div class="w-full flex items-baseline justify-between mb-5">
+      <h2 class="headline text-2xl">In an app</h2><span class="text-xs text-on-surface-variant">tap everything</span>
+    </div>
+    <div class="relative w-full max-w-[380px] h-[780px] rounded-[48px] bg-surface overflow-hidden" style="box-shadow: 0 0 0 10px var(--md-surface-container-highest), 0 30px 60px -20px rgb(0 0 0 / .35)">
+      <div class="absolute inset-0 overflow-y-auto pb-48">
+        <div class="flex justify-between items-center px-7 pt-4 text-xs font-semibold"><span>9:41</span><span class="flex gap-1"><span class="ms text-[16px]">signal_cellular_alt</span><span class="ms text-[16px]">wifi</span><span class="ms text-[16px]">battery_full</span></span></div>
+        <div class="px-4 pt-4">
+          <div class="flex items-center gap-3 h-14 pl-4 pr-2 rounded-full bg-surface-container-high">
+            <span class="ms text-on-surface-variant">menu</span><span class="flex-1 text-on-surface-variant">Search places</span>
+            <svg viewBox="0 0 40 40" class="w-10 h-10"><defs><clipPath id="av"><path data-shape="sunny" data-cx="20" data-cy="20" data-r="20"/></clipPath></defs><rect width="40" height="40" fill="var(--md-primary)" clip-path="url(#av)"/><circle cx="20" cy="16" r="6" fill="var(--md-on-primary)"/><ellipse cx="20" cy="34" rx="11" ry="8" fill="var(--md-on-primary)"/></svg>
+          </div>
+          <h3 class="display mt-6 mb-4" style="font-size: calc(34px * var(--d-scale))">Weekend picks</h3>
+          <div class="carousel flex gap-2 h-52">
+            <button class="spring rounded-xl overflow-hidden relative bg-tertiary-container text-left" data-active>
+              <svg viewBox="0 0 200 200" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice"><path class="spin-slow" data-shape="flower8" data-cx="140" data-cy="70" data-r="90" fill="var(--md-tertiary)"/><path data-shape="cookie6" data-cx="40" data-cy="170" data-r="50" fill="var(--md-primary)"/></svg>
+              <div class="cap absolute left-4 bottom-4 text-on-tertiary-container"><div class="headline text-xl">Botanical garden</div><div class="text-sm opacity-80">2.4 km · Open</div></div>
+            </button>
+            <button class="spring rounded-xl overflow-hidden relative bg-secondary-container text-left">
+              <svg viewBox="0 0 200 200" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice"><path class="spin-rev" data-shape="burst12" data-cx="100" data-cy="90" data-r="95" fill="var(--md-secondary)"/></svg>
+              <div class="cap absolute left-4 bottom-4 text-on-secondary-container"><div class="headline text-xl">Night market</div><div class="text-sm opacity-80">900 m · Til 2am</div></div>
+            </button>
+            <button class="spring rounded-xl overflow-hidden relative bg-primary-container text-left">
+              <svg viewBox="0 0 200 200" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice"><path data-shape="clover4" data-cx="100" data-cy="110" data-r="100" fill="var(--md-primary)"/></svg>
+              <div class="cap absolute left-4 bottom-4 text-on-primary-container"><div class="headline text-xl">Climbing gym</div><div class="text-sm opacity-80">4.1 km · Busy</div></div>
+            </button>
+          </div>
+          <div class="xlist flex flex-col gap-[3px] mt-5">
+            <button class="spring sl flex items-center gap-4 p-4 bg-surface-container-low text-left">
+              <svg viewBox="0 0 48 48" class="w-12 h-12 flex-none"><path data-shape="cookie9" data-cx="24" data-cy="24" data-r="24" fill="var(--md-primary-container)"/></svg>
+              <div class="flex-1"><div class="font-semibold">Morning run</div><div class="text-sm text-on-surface-variant">5.2 km · 28 min</div></div><span class="ms text-on-surface-variant">chevron_right</span>
+            </button>
+            <button class="spring sl flex items-center gap-4 p-4 bg-surface-container-low text-left">
+              <svg viewBox="0 0 48 48" class="w-12 h-12 flex-none"><path data-shape="pentagon" data-cx="24" data-cy="24" data-r="24" fill="var(--md-tertiary-container)"/></svg>
+              <div class="flex-1"><div class="font-semibold">Pottery class</div><div class="text-sm text-on-surface-variant">Sat · 10:00</div></div><span class="ms text-on-surface-variant">chevron_right</span>
+            </button>
+            <button class="spring sl flex items-center gap-4 p-4 bg-surface-container-low text-left">
+              <svg viewBox="0 0 48 48" class="w-12 h-12 flex-none"><path data-shape="squircle" data-cx="24" data-cy="24" data-r="24" fill="var(--md-secondary-container)"/></svg>
+              <div class="flex-1"><div class="font-semibold">Brunch with Sam</div><div class="text-sm text-on-surface-variant">Sun · 11:30</div></div><span class="ms text-on-surface-variant">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating toolbar (vibrant) -->
+      <div class="absolute left-4 bottom-[100px] h-16 px-2 flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container shadow-lg" data-single-ib>
+        <button class="ibtn lgx sl spring" aria-pressed="true" style="--rr:28px"><span class="ms">map</span></button>
+        <button class="ibtn lgx sl spring" aria-pressed="false"><span class="ms">explore</span></button>
+        <button class="ibtn lgx sl spring" aria-pressed="false"><span class="ms">bookmark</span></button>
+      </div>
+
+      <!-- FAB menu -->
+      <div class="fabmenu absolute right-4 bottom-[100px] flex flex-col items-end gap-2">
+        <button class="fab-item sl" style="--i:3" data-snack="New place"><span class="ms">add_location</span>Place</button>
+        <button class="fab-item sl" style="--i:2" data-snack="New list"><span class="ms">list</span>List</button>
+        <button class="fab-item sl" style="--i:1" data-snack="New photo"><span class="ms">photo_camera</span>Photo</button>
+        <button class="fab sl spring" aria-expanded="false" aria-label="Create"><span class="ms">add</span></button>
+      </div>
+
+      <!-- navigation bar -->
+      <nav class="absolute inset-x-0 bottom-0 h-20 bg-surface-container flex">
+        <button class="nav-i flex-1 flex flex-col items-center justify-center gap-1" aria-current="true"><span class="ind"><span class="ms">home</span></span><span class="lab text-xs text-on-surface-variant">Home</span></button>
+        <button class="nav-i flex-1 flex flex-col items-center justify-center gap-1"><span class="ind"><span class="ms">search</span></span><span class="lab text-xs text-on-surface-variant">Search</span></button>
+        <button class="nav-i flex-1 flex flex-col items-center justify-center gap-1"><span class="ind"><span class="ms">favorite</span></span><span class="lab text-xs text-on-surface-variant">Saved</span></button>
+        <button class="nav-i flex-1 flex flex-col items-center justify-center gap-1"><span class="ind"><span class="ms">person</span></span><span class="lab text-xs text-on-surface-variant">You</span></button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ═════════════ CARDS ═════════════ -->
+  <section class="card lg:col-span-7 bg-surface-container-low p-7">
+    <div class="flex items-baseline justify-between mb-5">
+      <h2 class="headline text-2xl">Cards</h2><span class="text-xs text-on-surface-variant">shape-masked media</span>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-3">
+      <article class="rounded-xl bg-surface-container-highest p-3 flex flex-col">
+        <div class="aspect-square relative">
+          <svg viewBox="0 0 1 1" class="w-full h-full"><g clip-path="url(#clip-cookie12)"><rect width="1" height="1" fill="var(--md-tertiary-container)"/><circle cx=".7" cy=".3" r=".3" fill="var(--md-tertiary)"/><rect x="0" y=".62" width="1" height=".4" fill="var(--md-primary)"/></g></svg>
+        </div>
+        <div class="px-2 pt-3 pb-1"><div class="headline text-lg">Sunset hike</div><div class="text-sm text-on-surface-variant">Ridge trail · 6 km</div></div>
+        <button class="btn btn-sm v-filled sl spring mt-3 self-start">Join</button>
+      </article>
+      <article class="rounded-xl bg-primary text-on-primary p-5 flex flex-col justify-between min-h-[260px]">
+        <div class="flex justify-between items-start"><span class="text-sm font-semibold opacity-80">Weekly goal</span><span class="ms" style="--fill:1">trending_up</span></div>
+        <div><div class="display" style="font-size: calc(76px * var(--d-scale))">84%</div><div class="text-sm opacity-80 mt-2">4 of 5 workouts done</div></div>
+      </article>
+      <article class="rounded-xl p-5 flex flex-col gap-3" style="box-shadow: inset 0 0 0 1px var(--md-outline-variant)">
+        <div class="text-sm font-semibold text-on-surface-variant">Up next</div>
+        <div class="flex items-center gap-3"><svg viewBox="0 0 40 40" class="w-10 h-10 flex-none"><path data-shape="gem" data-cx="20" data-cy="20" data-r="20" fill="var(--md-tertiary)"/></svg><div><div class="font-semibold leading-tight">Design review</div><div class="text-xs text-on-surface-variant">14:00 · Room 2</div></div></div>
+        <div class="flex items-center gap-3"><svg viewBox="0 0 40 40" class="w-10 h-10 flex-none"><path data-shape="clover4" data-cx="20" data-cy="20" data-r="20" fill="var(--md-primary)"/></svg><div><div class="font-semibold leading-tight">Team lunch</div><div class="text-xs text-on-surface-variant">12:30 · Café</div></div></div>
+        <div class="flex items-center gap-3"><svg viewBox="0 0 40 40" class="w-10 h-10 flex-none"><path data-shape="softBurst" data-cx="20" data-cy="20" data-r="20" fill="var(--md-secondary)"/></svg><div><div class="font-semibold leading-tight">1:1 with Kai</div><div class="text-xs text-on-surface-variant">16:00 · Call</div></div></div>
+        <button class="btn btn-sm v-tonal sl spring mt-auto">See all</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ SHAPES ═════════════ -->
+  <section class="card lg:col-span-4 bg-surface-container-low p-7">
+    <div class="flex items-baseline justify-between mb-5">
+      <h2 class="headline text-2xl">Shapes</h2><span class="text-xs text-on-surface-variant">click to morph</span>
+    </div>
+    <div class="grid grid-cols-4 gap-2" id="shapeGrid"></div>
+  </section>
+
+  <!-- ═════════════ TYPE + COLOR ═════════════ -->
+  <section class="card lg:col-span-3 bg-surface-container-low p-7 flex flex-col">
+    <h2 class="headline text-2xl mb-4">Type & color</h2>
+    <div class="display" style="font-size: calc(54px * var(--d-scale))">Aa</div>
+    <div class="headline text-xl mt-2">Emphasized headline</div>
+    <div class="text-sm text-on-surface-variant mt-1">Body text sits calm and readable while display type shouts.</div>
+    <div class="grid grid-cols-4 gap-1.5 mt-auto pt-6">
+      <div class="aspect-square rounded-md bg-primary"></div><div class="aspect-square rounded-md bg-primary-container"></div>
+      <div class="aspect-square rounded-md bg-secondary"></div><div class="aspect-square rounded-md bg-secondary-container"></div>
+      <div class="aspect-square rounded-md bg-tertiary"></div><div class="aspect-square rounded-md bg-tertiary-container"></div>
+      <div class="aspect-square rounded-md bg-surface-container-highest"></div><div class="aspect-square rounded-md bg-inverse-surface"></div>
+    </div>
+  </section>
+</main>
+
+<div class="snack" id="snack"><span id="snackText"></span><button class="font-semibold" style="color: var(--md-primary-container)" onclick="this.parentElement.classList.remove('show')">OK</button></div>
+
+<script>
+/* ═════════════════════════ SHAPE ENGINE ═════════════════════════
+   Every shape is a polar function r(θ) sampled at N points, so any shape can morph into any other. */
+const TAU = Math.PI * 2, N = 168;
+const sup = (t, a, b, n) => Math.pow(Math.pow(Math.abs(Math.cos(t) / a), n) + Math.pow(Math.abs(Math.sin(t) / b), n), -1 / n);
+const ell = (t, a, b) => a * b / Math.hypot(b * Math.cos(t), a * Math.sin(t));
+const SHAPES = {
+  circle: t => 1,
+  cookie4: t => 1 + .12 * Math.cos(4 * t),
+  cookie6: t => 1 + .085 * Math.cos(6 * t),
+  cookie9: t => 1 + .06 * Math.cos(9 * t),
+  cookie12: t => 1 + .045 * Math.cos(12 * t),
+  softBurst: t => 1 + .07 * Math.cos(10 * t),
+  sunny: t => 1 + .04 * Math.cos(8 * t),
+  pentagon: t => 1 + .075 * Math.cos(5 * (t + Math.PI / 2)),
+  triangle: t => 1 + .13 * Math.cos(3 * (t + Math.PI / 2)),
+  clover4: t => .7 + .3 * Math.pow(Math.abs(Math.cos(2 * t)), .55),
+  flower8: t => .78 + .22 * Math.pow(Math.abs(Math.cos(4 * t)), .6),
+  burst12: t => .8 + .2 * Math.pow(1 - Math.abs(Math.sin(6 * t)), 1.6),
+  squircle: t => sup(t, 1, 1, 4.2),
+  pill: t => sup(t, 1, .58, 3.2),
+  oval: t => ell(t - Math.PI / 4, 1, .7),
+  gem: t => sup(t, .82, 1, 1.5),
+  puffy: t => 1 + .05 * Math.cos(6 * t) + .025 * Math.cos(12 * t),
+};
+const cache = {};
+function radii(name) {
+  if (cache[name]) return cache[name];
+  const f = SHAPES[name], a = new Float32Array(N); let m = 0;
+  for (let i = 0; i < N; i++) { const r = f(i / N * TAU - Math.PI / 2); a[i] = r; if (r > m) m = r; }
+  for (let i = 0; i < N; i++) a[i] /= m;
+  return (cache[name] = a);
+}
+function pathOf(ra, rb, e, cx, cy, R, rot = 0, prec = 2) {
+  let d = '';
+  for (let i = 0; i < N; i++) {
+    const r = (ra[i] + (rb[i] - ra[i]) * e) * R, th = i / N * TAU - Math.PI / 2 + rot;
+    d += (i ? 'L' : 'M') + (cx + r * Math.cos(th)).toFixed(prec) + ' ' + (cy + r * Math.sin(th)).toFixed(prec);
+  }
+  return d + 'Z';
+}
+const lerpR = (a, b, e) => { const o = new Float32Array(N); for (let i = 0; i < N; i++) o[i] = a[i] + (b[i] - a[i]) * e; return o; };
+
+/* ═════════════════════════ SPRINGS ═════════════════════════ */
+function springFn(k, z) {
+  const w = Math.sqrt(k), wd = w * Math.sqrt(1 - z * z), T = -Math.log(0.002) / (z * w);
+  return { T, f: p => { if (p >= 1) return 1; const t = p * T; return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); } };
+}
+function springCSS(k, z) {
+  const s = springFn(k, z), pts = [];
+  for (let i = 0; i <= 48; i++) pts.push(+s.f(i / 48).toFixed(4));
+  pts[48] = 1;
+  return { css: `linear(${pts.join(',')})`, ms: Math.round(s.T * 1000) };
+}
+let SPR = springFn(800, .55);
+const LOADSPR = springFn(260, .6);
+
+/* ═════════════════════════ DIRECTIONS ═════════════════════════ */
+const DIRS = {
+  bloom:   { icon: 'local_florist', tag: 'Soft · bouncy · botanical', spring: [800, .55], hero: ['flower8', 'cookie12', 'softBurst'],
+             blurb: 'Rounded to the extreme, springy motion, and petal shapes everywhere. It feels friendly and playful.' },
+  kinetic: { icon: 'bolt', tag: 'Loud · fast · high-contrast', spring: [1400, .42], hero: ['burst12', 'squircle', 'clover4'],
+             blurb: 'Ultra-wide heavy type, uneven corners, snappy overshoot. It feels athletic and confident.' },
+  ember:   { icon: 'local_fire_department', tag: 'Warm · calm · editorial', spring: [420, .78], hero: ['cookie6', 'pentagon', 'pill'],
+             blurb: 'Tall condensed display type, earthy tones, and unhurried springs. It feels crafted and premium.' },
+};
+const root = document.documentElement;
+
+/* ═════════════════════════ STATIC + MORPHABLE PATHS ═════════════════════════ */
+const tweens = new Set();
+function initPath(p, name) {
+  const st = { name, a: radii(name), b: null, cx: +p.dataset.cx, cy: +p.dataset.cy, R: +p.dataset.r, prec: +p.dataset.r < 2 ? 4 : 2, el: p };
+  p._st = st; p.setAttribute('d', pathOf(st.a, st.a, 0, st.cx, st.cy, st.R, 0, st.prec));
+}
+function morphTo(p, name, spr = SPR) {
+  const st = p._st, now = performance.now();
+  if (st.b) st.a = lerpR(st.a, st.b, st.spr.f(Math.min(1, (now - st.t0) / st.dur)));
+  st.b = radii(name); st.name = name; st.t0 = now; st.spr = spr; st.dur = spr.T * 1000 * 1.4;
+  tweens.add(st);
+}
+document.querySelectorAll('[data-shape]').forEach(p => initPath(p, p.dataset.shape));
+const heroPaths = [...document.querySelectorAll('[data-morph]')].sort((a, b) => a.dataset.morph.localeCompare(b.dataset.morph));
+heroPaths.forEach((p, i) => initPath(p, DIRS.bloom.hero[i]));
+
+// clip paths in objectBoundingBox units
+const clips = document.getElementById('clips');
+['cookie12', 'cookie9', 'flower8', 'clover4', 'sunny'].forEach(n => {
+  const cp = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+  cp.id = 'clip-' + n; cp.setAttribute('clipPathUnits', 'objectBoundingBox');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', pathOf(radii(n), radii(n), 0, .5, .5, .5, 0, 4));
+  cp.appendChild(p); clips.appendChild(cp);
+});
+
+// shapes gallery
+const grid = document.getElementById('shapeGrid');
+const gallery = ['cookie4', 'cookie9', 'cookie12', 'flower8', 'clover4', 'burst12', 'softBurst', 'sunny', 'pentagon', 'triangle', 'squircle', 'pill', 'oval', 'gem', 'puffy', 'circle'];
+const fills = ['primary', 'tertiary', 'secondary', 'primary-container'];
+gallery.forEach((n, i) => {
+  const b = document.createElement('button');
+  b.className = 'tile sl spring rounded-md bg-surface-container-high aspect-square grid place-items-center';
+  b.title = n;
+  b.innerHTML = `<svg viewBox="0 0 48 48" class="w-3/4 h-3/4"><path data-cx="24" data-cy="24" data-r="22" fill="var(--md-${fills[i % 4]})"/></svg>`;
+  grid.appendChild(b);
+  const p = b.querySelector('path'); initPath(p, n);
+  let idx = i;
+  b.addEventListener('click', () => { idx = (idx + 1) % gallery.length; morphTo(p, gallery[idx]); b.title = gallery[idx]; });
+});
+
+/* ═════════════════════════ LOADERS + WAVY PROGRESS ═════════════════════════ */
+const SEQ = ['softBurst', 'cookie9', 'pentagon', 'pill', 'sunny', 'cookie4', 'oval'];
+const loaders = [...document.querySelectorAll('[data-loader]')].map(p => ({ p, i: +(p.dataset.seq || 0) * 3, t0: performance.now() }));
+const cwaves = [...document.querySelectorAll('[data-cwave]')];
+const waves = [...document.querySelectorAll('[data-wave]')];
+const pctLbl = document.getElementById('pctLbl');
+const NS = 'http://www.w3.org/2000/svg';
+function ensure(svg, n) { while (svg.childNodes.length < n) svg.appendChild(document.createElementNS(NS, 'path')); return svg.childNodes; }
+
+function drawLinear(svg, now, indet) {
+  const W = svg.clientWidth, H = svg.clientHeight || 16, mid = H / 2, sw = 4, gap = 6, amp = 3, lam = 36;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const [act, trk, trk2] = ensure(svg, 3);
+  let a = sw / 2, b;
+  const phase = -now / 160;
+  if (indet) {
+    const c = (now % 2000) / 2000, e = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    a = sw / 2 + (W - sw) * e(Math.max(0, c * 1.4 - .4)); b = sw / 2 + (W - sw) * e(Math.min(1, c * 1.4));
+  } else {
+    const c = (now % 7000) / 6000, p = Math.min(1, c);
+    b = sw / 2 + (W - sw) * p;
+    pctLbl.textContent = Math.round(p * 100) + '%';
+  }
+  let d = '';
+  for (let x = a; x <= b; x += 2) { const ramp = Math.min(1, (b - a) / 40); d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + (mid + amp * ramp * Math.sin(TAU * x / lam + phase)).toFixed(2); }
+  act.setAttribute('d', d || `M${a} ${mid}`);
+  for (const [el, s, t] of [[trk, b + gap + sw, W - sw / 2], [trk2, sw / 2, a - gap - sw]]) el.setAttribute('d', t > s ? `M${s} ${mid}L${t} ${mid}` : '');
+  act.setAttribute('stroke', 'var(--md-primary)');
+  for (const el of [act, trk, trk2]) { el.setAttribute('fill', 'none'); el.setAttribute('stroke-width', sw); el.setAttribute('stroke-linecap', 'round'); }
+  trk.setAttribute('stroke', 'var(--md-secondary-container)'); trk2.setAttribute('stroke', 'var(--md-secondary-container)');
+}
+function drawCircular(svg, now, indet) {
+  const [trk, act] = ensure(svg, 2), cx = 24, cy = 24, R = 18, amp = 1.3, k = 10, sw = 4;
+  let s0 = -Math.PI / 2, sweep;
+  if (indet) { const c = (now % 1600) / 1600; sweep = TAU * (.15 + .55 * Math.sin(c * Math.PI)); s0 += now / 260; }
+  else { sweep = TAU * (.15 + .7 * ((Math.sin(now / 1400) + 1) / 2)); }
+  let d = '';
+  for (let i = 0; i <= 90; i++) { const th = s0 + sweep * i / 90, r = R + amp * Math.sin(k * th - now / 200); d += (i ? 'L' : 'M') + (cx + r * Math.cos(th)).toFixed(2) + ' ' + (cy + r * Math.sin(th)).toFixed(2); }
+  act.setAttribute('d', d);
+  const g = .42, ts = s0 + sweep + g, te = s0 + TAU - g;
+  let dt = '';
+  if (te > ts) for (let i = 0; i <= 40; i++) { const th = ts + (te - ts) * i / 40; dt += (i ? 'L' : 'M') + (cx + R * Math.cos(th)).toFixed(2) + ' ' + (cy + R * Math.sin(th)).toFixed(2); }
+  trk.setAttribute('d', dt);
+  for (const el of [trk, act]) { el.setAttribute('fill', 'none'); el.setAttribute('stroke-width', sw); el.setAttribute('stroke-linecap', 'round'); }
+  act.setAttribute('stroke', 'var(--md-primary)'); trk.setAttribute('stroke', 'var(--md-secondary-container)');
+}
+
+function frame(now) {
+  for (const st of tweens) {
+    const p = Math.min(1, (now - st.t0) / st.dur), e = st.spr.f(p);
+    st.el.setAttribute('d', pathOf(st.a, st.b, e, st.cx, st.cy, st.R, 0, st.prec));
+    if (p >= 1) { st.a = st.b; st.b = null; tweens.delete(st); }
+  }
+  const dur = LOADSPR.T * 1000;
+  for (const L of loaders) {
+    let p = (now - L.t0) / dur;
+    if (p >= 1) { L.i++; L.t0 = now; p = 0; }
+    const e = LOADSPR.f(p), a = radii(SEQ[L.i % SEQ.length]), b = radii(SEQ[(L.i + 1) % SEQ.length]);
+    const rot = now / 900 + (L.i + e) * Math.PI / 2;
+    L.p.setAttribute('d', pathOf(a, b, e, 24, 24, 21, rot));
+  }
+  cwaves.forEach(s => drawCircular(s, now, s.hasAttribute('data-indet')));
+  waves.forEach(s => drawLinear(s, now, s.hasAttribute('data-indet')));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ═════════════════════════ INTERACTIONS ═════════════════════════ */
+function applyDir(d, animate = true) {
+  const D = DIRS[d]; root.dataset.dir = d;
+  const s = springCSS(...D.spring); root.style.setProperty('--sp', s.css); root.style.setProperty('--sd', s.ms + 'ms');
+  SPR = springFn(...D.spring);
+  heroPaths.forEach((p, i) => animate ? morphTo(p, D.hero[i]) : initPath(p, D.hero[i]));
+  document.getElementById('dirTag').textContent = D.tag;
+  document.getElementById('dirIcon').textContent = D.icon;
+  document.getElementById('dirBlurb').textContent = D.blurb;
+  document.querySelectorAll('#dirSwitch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dir === d));
+  try { localStorage.setItem('et-dir', d); } catch {}
+}
+document.querySelectorAll('#dirSwitch button').forEach(b => b.addEventListener('click', () => applyDir(b.dataset.dir)));
+const q = new URLSearchParams(location.search);
+let saved = null; try { saved = localStorage.getItem('et-dir'); } catch {}
+applyDir(DIRS[q.get('dir')] ? q.get('dir') : (DIRS[saved] ? saved : 'bloom'), false);
+if (q.get('theme') === 'dark') root.classList.add('dark');
+
+const themeBtn = document.getElementById('themeBtn');
+const syncTheme = () => { const dk = root.classList.contains('dark'); themeBtn.setAttribute('aria-pressed', dk); themeBtn.firstElementChild.textContent = dk ? 'light_mode' : 'dark_mode'; };
+themeBtn.addEventListener('click', () => { root.classList.toggle('dark'); syncTheme(); });
+syncTheme();
+
+document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+document.querySelectorAll('[data-single] > button, [data-single-ib] > button').forEach(b => b.addEventListener('click', () => {
+  [...b.parentElement.children].forEach(x => { x.setAttribute('aria-pressed', x === b); if (x.closest('[data-single-ib]')) { x.style.setProperty('--rr', x === b ? '28px' : ''); x.style.background = x === b ? 'var(--md-primary)' : ''; x.style.color = x === b ? 'var(--md-on-primary)' : ''; } });
+  const chk = b.parentElement.querySelector('.ms'); if (b.parentElement.hasAttribute('data-single') && chk) { chk.remove(); b.insertAdjacentHTML('afterbegin', '<span class="ms">check</span>'); }
+}));
+document.querySelector('[data-single-ib] > button[aria-pressed="true"]').click();
+
+document.querySelectorAll('[data-split]').forEach(t => t.addEventListener('click', e => {
+  e.stopPropagation(); const open = t.getAttribute('aria-expanded') !== 'true';
+  document.querySelectorAll('[data-split]').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.parentElement.querySelector('.menu').classList.remove('open'); });
+  t.setAttribute('aria-expanded', open); t.parentElement.querySelector('.menu').classList.toggle('open', open);
+}));
+document.addEventListener('click', () => document.querySelectorAll('[data-split]').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.parentElement.querySelector('.menu').classList.remove('open'); }));
+
+document.querySelectorAll('.slider').forEach(s => {
+  const i = s.querySelector('input'), l = s.querySelector('.lbl');
+  i.addEventListener('input', () => { s.style.setProperty('--v', i.value / 100); l.textContent = i.value; });
+});
+
+document.querySelectorAll('.nav-i').forEach(n => n.addEventListener('click', () => document.querySelectorAll('.nav-i').forEach(x => x.setAttribute('aria-current', x === n))));
+document.querySelectorAll('.carousel > button').forEach(c => c.addEventListener('click', () => c.parentElement.querySelectorAll(':scope > button').forEach(x => x.toggleAttribute('data-active', x === c))));
+
+const fabmenu = document.querySelector('.fabmenu'), fab = fabmenu.querySelector('.fab');
+fab.addEventListener('click', () => { const o = !fabmenu.classList.contains('open'); fabmenu.classList.toggle('open', o); fab.setAttribute('aria-expanded', o); fab.firstElementChild.textContent = o ? 'close' : 'add'; });
+
+const snack = document.getElementById('snack'); let snackT;
+document.querySelectorAll('[data-snack]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('snackText').textContent = b.dataset.snack; snack.classList.add('show');
+  clearTimeout(snackT); snackT = setTimeout(() => snack.classList.remove('show'), 2600);
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "expressivetail";
+@import "./styles/calendar.css";
+@import "./styles/messages.css";
+@import "./styles/tasks.css";
+@import "./styles/components.css";
+@import "./styles/settings.css";
+
+/* ── template-specific bits ── */
+.order-row[data-selected] {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-radius: var(--r-lg) !important;
+}
+.order-row[data-selected] .text-on-surface-variant { color: inherit; opacity: .75; }
+.bar { transition-property: height, background-color, border-radius, scale; transition-duration: var(--sd-slow), .2s, var(--sd), var(--sd); transition-timing-function: var(--sp-slow), ease, var(--sp), var(--sp); }
+.bar:hover { scale: 1.06 1; }
+
+/* the bulk-action toolbar owns the bottom-right on phones */
+body.has-selection #mobileFab, body.page-chat #mobileFab { opacity: 0; scale: .5; pointer-events: none; }
+#mobileFab { transition: opacity .2s, scale var(--sd) var(--sp); }
